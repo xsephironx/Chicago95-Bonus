@@ -1,0 +1,8 @@
+icons/conversion-report.json
+__pycache__/
+/tools/
+*.py
+conversion-report.json
+icons-duplicate-report-*.tsv
+/icons-duplicates/**/manifest.json
+__pycache__/
