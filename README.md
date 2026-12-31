@@ -24,7 +24,12 @@ The bonus pack is intended to complement Chicago95, not replace it. It installs 
 
 The collection contains artwork gathered from a variety of older icon libraries, including imagery associated with classic games, productivity software, system utilities, hardware, and the early Internet.
 
-Individual icon sources have not been comprehensively identified or verified.
+Some recognizable examples include artwork associated with:
+
+- **Games:** [Commander Keen](converted-icons/bonus-keen1.svg), [SimCity](converted-icons/bonus-simcity3.svg), [King's Quest](converted-icons/bonus-kq3.svg), [Duke Nukem](converted-icons/bonus-dukenuk1.svg), [Tetris](converted-icons/bonus-tetris10.svg), [Pac-Man](converted-icons/bonus-pacman2.svg), [Super Mario](converted-icons/bonus-mario.svg), [Space Invaders](converted-icons/bonus-invaders.svg), [Arkanoid](converted-icons/bonus-arkanoid.svg).
+- **Applications and services:** [Microsoft Word](converted-icons/bonus-winworda.svg), [Microsoft Excel](converted-icons/bonus-excel.svg), [Lotus 1-2-3](converted-icons/bonus-lots123.svg), [CorelDRAW](converted-icons/bonus-corelicn.svg), [AutoCAD](converted-icons/bonus-autocad2.svg), [Quicken](converted-icons/bonus-quicken2.svg), [dBASE IV](converted-icons/bonus-dbase-iv.svg), [FoxPro](converted-icons/bonus-foxpro.svg), [Borland Delphi](converted-icons/bonus-delphi.svg), [Microsoft Paint](converted-icons/bonus-mspaint.svg), [America Online](converted-icons/bonus-aol3.svg).
+
+Each link points to a representative SVG included in the installable collection. These identifications are based on the original filenames and visible artwork; they do not establish that the icons are official assets or confirm their licensing.
 
 ### Requirements
 
