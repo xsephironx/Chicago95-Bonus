@@ -28,13 +28,43 @@ if [[ -L "$DEST" ]]; then echo "Refusing to replace symlink: $DEST" >&2; exit 1;
 if [[ -e "$DEST" && ! -f "$DEST/.bonus-pack-owned" ]]; then
     echo "Existing theme is not owned by this installer: $DEST" >&2; exit 1
 fi
-current=""
-if command -v xfconf-query >/dev/null 2>&1; then
-    current="$(xfconf-query -c xsettings -p /Net/IconThemeName 2>/dev/null || true)"
-fi
+# Only operate on the settings backend for the current desktop session.
+desktop="${XDG_CURRENT_DESKTOP:-${XDG_SESSION_DESKTOP:-${DESKTOP_SESSION:-}}}"
+backend=""
+case "${desktop,,}" in
+    *cinnamon*) backend=cinnamon ;;
+    *xfce*|*xubuntu*) backend=xfce ;;
+    "") if command -v xfconf-query >/dev/null 2>&1; then backend=xfce; fi ;;
+esac
+get_theme() {
+    local value
+    case "$backend" in
+        xfce) xfconf-query -c xsettings -p /Net/IconThemeName ;;
+        cinnamon)
+            value="$(gsettings get org.cinnamon.desktop.interface icon-theme)" || return 1
+            # GSettings returns a quoted GVariant string.
+            [[ "$value" == "'"*"'" ]] || return 1
+            printf '%s\n' "${value:1:-1}"
+            ;;
+        *) return 1 ;;
+    esac
+}
+set_theme() {
+    case "$backend" in
+        xfce) xfconf-query -c xsettings -p /Net/IconThemeName -s "$1" || return 1 ;;
+        cinnamon) gsettings set org.cinnamon.desktop.interface icon-theme "'$1'" || return 1 ;;
+        *) return 1 ;;
+    esac
+    [[ "$(get_theme 2>/dev/null)" == "$1" ]]
+}
+current="$(get_theme 2>/dev/null || true)"
+# Keep XFCE's existing filename for compatibility with earlier releases.
+previous_file=.previous-theme
+[[ "$backend" != cinnamon ]] || previous_file=.previous-theme-cinnamon
 theme_exists() {
     local t="$1" d
     local -a dirs
+    [[ "$t" =~ ^[a-zA-Z0-9._-]+$ && "$t" != "$NAME" && "$t" != . && "$t" != .. ]] || return 1
     IFS=: read -r -a dirs <<< "${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
     for d in "$BASES" "$HOME/.icons"; do
         [[ -f "$d/$t/index.theme" ]] && return 0
@@ -48,6 +78,10 @@ if [[ -z "$base" ]]; then
     if [[ "$current" == "$NAME" && -f "$DEST/index.theme" ]]; then
         base="$(sed -n 's/^Inherits=\([^,]*\).*$/\1/p' "$DEST/index.theme" | head -n 1)"
     elif [[ "${current,,}" == chicago95* ]]; then
+        base="$current"
+    elif theme_exists Chicago95; then
+        base=Chicago95
+    elif theme_exists "$current"; then
         base="$current"
     else
         base=Chicago95
@@ -88,11 +122,13 @@ Type=Scalable
 Context=Applications
 EOF
 printf '%s\n' 'Chicago95-Vector-Bonus/v1' > "$stage/.bonus-pack-owned"
-if [[ -f "$DEST/.previous-theme" ]]; then
-    cp -- "$DEST/.previous-theme" "$stage/.previous-theme"
-fi
+for saved in .previous-theme .previous-theme-cinnamon; do
+    if [[ -f "$DEST/$saved" ]]; then
+        cp -- "$DEST/$saved" "$stage/$saved"
+    fi
+done
 if (( activate )) && [[ -n "$current" && "$current" != "$NAME" ]]; then
-    printf '%s\n' "$current" > "$stage/.previous-theme"
+    printf '%s\n' "$current" > "$stage/$previous_file"
 fi
 if [[ -d "$DEST" ]]; then
     backup="$(mktemp -d "$BASES/.chicago95-bonus-backup.XXXXXX")"
@@ -105,12 +141,12 @@ if command -v gtk-update-icon-cache >/dev/null 2>&1; then
 fi
 printf 'Installed %s SVGs into %s\nInherits: %s\n' "${#svgs[@]}" "$DEST" "$base"
 if (( activate )); then
-    if [[ -n "$current" ]] && xfconf-query -c xsettings -p /Net/IconThemeName -s "$NAME"; then
+    if [[ -n "$current" ]] && set_theme "$NAME"; then
         echo 'Activated Chicago95 Vector Bonus Pack.'
     else
-        echo 'Installed, but automatic XFCE activation was unavailable.'
-        echo 'In Appearance > Icons, select Chicago95 Vector Bonus Pack.'
+        echo 'Installed, but automatic activation was unavailable.'
+        echo 'Select Chicago95 Vector Bonus Pack in your desktop icon theme settings.'
     fi
 else
-    echo 'Select Chicago95 Vector Bonus Pack in Appearance > Icons to use it.'
+    echo 'Select Chicago95 Vector Bonus Pack in your desktop icon theme settings to use it.'
 fi
