@@ -1,71 +1,119 @@
-# Chicago95 Vector Bonus Pack
+# Chicago95 Bonus Icons
 
-An optional icon theme extension for Chicago95. The icons use discrete
-SVG geometry representing the original pixels, not traced or AI-redrawn
-images. The source colors and transparency are retained.
+<p align="center">
+  <img src="Screenshots/Chicago95_Bonus.png" alt="Chicago95 Bonus Icons showcased on an XFCE desktop">
+</p>
 
-## Install
+**Give your modern applications a 1990s desktop icon.**
 
-Install Chicago95 first. Clone this repository, enter its directory, and run:
+Chicago95 Bonus Icons is an unofficial add-on for [Chicago95](https://github.com/grassmunk/Chicago95), the Windows 95-inspired desktop theme for XFCE. It expands the existing icon theme with thousands of authentic vintage icon designs, giving modern applications, games, shortcuts, and custom launchers a much larger selection of period-appropriate artwork.
+
+The bonus pack is intended to complement Chicago95, not replace it. It installs as a separate icon theme that inherits the original Chicago95 icons, so the rest of your themed desktop remains unchanged.
+
+## What's included?
+
+| Collection | Number of icons |
+| --- | ---: |
+| Original ICO collection | **9,457** |
+| Duplicate icons within the collection | 1,836 |
+| Exact matches already present in Chicago95 | 16 |
+| Total duplicate icons omitted and archived | **1,852** |
+| Remaining original ICO files | 7,605 |
+| Original ICO files that could not be converted | 1 |
+| **SVG icons installed by the bonus pack** | **7,604** |
+
+The collection contains artwork gathered from a variety of older icon libraries, including imagery associated with classic games, productivity software, system utilities, hardware, and the early Internet.
+
+Examples of recognizable game and application names in the original assortment include **Commander Keen, SimCity, King's Quest, Duke Nukem, Tetris, Microsoft Word, Microsoft Excel, Lotus 1-2-3, CorelDRAW, AutoCAD, and Quicken**, and many more!
+
+### Requirements
+
+- A Linux desktop using XFCE or Cinnamon. Other FreeDesktop-compatible environments may also work but have not been tested. Automatic theme activation is only supported in XFCE.
+- [Chicago95](https://github.com/grassmunk/Chicago95) installed first (Recommended).
+- Git, if you plan to clone the repository through the terminal.
+
+Chicago95 is recommended, but not required. Although this icon pack was designed to complement Chicago95, it can inherit any compatible installed icon theme. To install it with another theme, specify its name:
+
+bash install.sh --base Adwaita
+
+
+## Installation
+Clone or download this repository. Open a terminal in its root directory and run:
 
 ```bash
 bash install.sh
 ```
 
-No sudo is needed. The installer copies the `icons/bonus-*.svg` files to
-`~/.local/share/icons/Chicago95-Vector-Bonus/scalable/apps/`, installs a
-theme index that inherits Chicago95, and activates it on XFCE when possible.
-It uses the currently selected Chicago95 variant if one is active.
+No root privileges are required. The installer copies **only the SVG icons in `converted-icons/`** to your user-local icon theme directory, creates the Chicago95 Vector Bonus Pack theme, and attempts to activate it automatically.
 
-For a different Chicago95 variant, specify its exact internal theme name:
-`bash install.sh --base Chicago95-tux`.
-To install without selecting the theme: `bash install.sh --no-activate`.
+If automatic activation is unavailable, open **Settings → Appearance → Icons** and select **Chicago95 Vector Bonus Pack**.
 
-## Choose icons
+The original Chicago95 installation is not overwritten. The archived ICO files in `icons/` and `icons-duplicates/` are not installed. This is because the icons are either duplicates within the pack or already come with Chicago95. I have included them for preservation and archival purposes.
 
-In XFCE, right-click a launcher, open Properties, and click its icon.
-In the icon chooser select Application Icons or All Icons and search
-for `bonus-`. Some XFCE versions present a different category selector.
-For a launcher manually edited in a text editor, use an icon name without
-the extension; for example, `Icon=bonus-SPACE31`. You can also browse to
-the SVG file directly if the picker does not update. Reopen the picker
-after installation; thousands of icons may take a moment to load.
+To install without changing your current icon theme, use:
 
-Existing icon assignments are not changed. Switching themes away from
-the extension can make named bonus icons unavailable, so choose the bonus
-theme to use them.
+```bash
+bash install.sh --no-activate
+```
 
-## Uninstall
+## Using the bonus icons
+
+After installation and activation, the bonus icons will be accessible through your desktop environment's icon picker.
+
+1. Right-click a desktop shortcut or launcher and open its properties.
+2. Click its icon to open the icon chooser.
+3. Select **Application Icons** or **All Icons**, if available.
+4. Search for `bonus-` to find icons from this collection.
+
+All bonus icons use the `bonus-` filename prefix, making them easy to distinguish from the original Chicago95 icons. Choose any design that suits the application you want to represent; the pack deliberately provides alternatives rather than automatically replacing application icons.
+
+For a manually edited `.desktop` launcher, specify the icon name without the file extension, for example, if the file is named `bonus-space31.svg`:
+
+```ini
+Icon=bonus-space31
+```
+
+Use the exact spelling of the corresponding SVG filename, including its capitalization.
+
+## Why SVG?
+
+Most of the original artwork was designed for a 32 × 32 pixel icon grid with the limited color palettes common on 1990s desktops.
+
+The converted icons are SVG vector images made directly from the original pixel shapes. Each colored pixel is represented by crisp vector geometry, preserving the original colors, contours, dithering, and transparency without tracing, AI reconstruction, or introducing modern gradients.
+
+The SVGs request crisp-edge rendering so that, where supported, desktop renderers can scale them without blurring the artwork through antialiasing. At non-integer scaling ratios, however, some pixel widths and heights will vary. This is unavoidable when fitting a 32 × 32 pixel grid onto a 48 × 48 screen-pixel grid.
+
+**For the most authentic appearance, a desktop icon size of 32 × 32 is recommended.** Integer multiples of the original size, such as 64x64, also preserve the original pixel proportions when rendered directly without antialiasing.
+
+## Repository layout
+
+```text
+.
+├── converted-icons/    # 7,604 installable SVG icons
+├── icons/              # 7,605 retained original ICO files
+├── icons-duplicates/   # 1,852 archived duplicate ICO files
+├── Screenshots/        # Desktop screenshots and showcase image
+├── install.sh          # User-local theme installer
+├── uninstall.sh        # Theme removal and restoration
+└── Readme.md
+```
+
+The original ICO collection and the omitted duplicates are preserved in the repository for preservation and archival purposes. Exact duplicate artwork, including icons already found in the installed Chicago95 theme used for comparison, was excluded from the converted collection. Visually similar icons and background variants were retained when their removal was not justified.
+
+## Uninstallation
+
+From the repository's root directory:
 
 ```bash
 bash uninstall.sh
 ```
 
-If the bonus theme is active, the uninstaller restores the previously
-selected icon theme (or the Chicago95 base) before removing the extension.
-It does not modify the original Chicago95 files. Launchers that still refer
-to bonus icons may need their icon changed after uninstalling.
+This removes the bonus theme and, if it is currently active, restores the previous icon theme or its Chicago95 base. It does not remove the original Chicago95 installation. To be honest, I have not tested uninstallation so proceed at your own risk. 
 
-## Rendering limitations
+## Credits
 
-SVGs specify `shape-rendering="crispEdges"`. They contain the original
-pixel shapes and palette, but arbitrary non-integer scaling can still
-produce one- and two-device-pixel widths. Some renderers may ignore the
-crisp-edge hint or resize an already rasterized SVG. Integer multiples
-of the source dimensions give the most faithful rendering. No smoothing,
-tracing, or inferred artwork is performed.
+- **Chicago95:** [grassmunk and the Chicago95 contributors](https://github.com/grassmunk/Chicago95) for recreating the classic Windows 95 desktop experience on Linux.
+- **Vintage icon artwork:** Credit belongs to the many original icon artists, designers, software developers, and publishers whose work appears in the original collection. Complete per-icon source information is unfortunately not available.
+- **Desktop wallpaper:** [Modus Interactive](https://modus-interactive.itch.io/), *Bryce Render Pack* ([v1](https://modus-interactive.itch.io/bryce-render-pack-v1) and [v2](https://modus-interactive.itch.io/bryce-render-pack-v2)). The pack artwork is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The wallpaper is shown as part of the desktop screenshot, with the Chicago95 Bonus logo overlaid.
 
-## Artwork and licensing
-
-This repository is not affiliated with Microsoft or the Chicago95 project.
-Include only artwork that you are permitted to redistribute, and document
-its provenance and applicable license(s). Pixel-to-vector conversion does
-not change the copyright status of source artwork. The scripts and artwork
-can have different licenses.
-
-## Repository layout
-
-The `icons/` directory contains the generated `bonus-*.svg` files.
-The conversion tool is not required to install the pack. The installer
-refuses to install an empty pack and detects conflicting non-owned
-theme directories. The supplied scripts are designed for Linux/XFCE.
+Chicago95 Bonus is an independent community add-on and is not affiliated with or endorsed by Microsoft, the Chicago95 project, or the publishers of the original icon artwork. Rights to the underlying artwork remain with the respective rights holders; converting a bitmap to SVG does not change its original copyright or licensing status.
